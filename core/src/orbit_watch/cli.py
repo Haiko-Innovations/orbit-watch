@@ -645,6 +645,32 @@ def cmd_measure_method(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_measure_orbit_fit(args: argparse.Namespace) -> int:
+    from orbit_watch import fit_accuracy, validation
+
+    root = Path(args.root)
+    results = fit_accuracy.measure(log=print if args.verbose else lambda m: None)
+    outputs = {root / "validation/orbit-fit/results.json": fit_accuracy.dumps_results(results)}
+    document = root / "docs/orbit-determination.md"
+    outputs[document] = validation.update_document(
+        document.read_text(encoding="utf-8"), fit_accuracy.tables(results)
+    )
+    stale = [path for path, text in outputs.items() if _read_or_none(path) != text]
+    if args.check:
+        for path in stale:
+            _err(f"{path} is not what the measurement gives: run orbit-watch measure-orbit-fit")
+        return EXIT_FAILED if stale else EXIT_OK
+    for path, text in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_text(path, text)
+    trials = sum(len(s["trials"]) for s in results["scenarios"])
+    print(
+        f"{len(results['scenarios'])} scenario(s), {trials} SIMULATED fit(s); "
+        f"{len(stale)} file(s) changed of {len(outputs)}"
+    )
+    return EXIT_OK
+
+
 def _read_or_none(path: Path) -> str | None:
     try:
         return path.read_text(encoding="utf-8")
@@ -1530,6 +1556,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     measure.add_argument("-v", "--verbose", action="store_true", help="name each track")
     measure.set_defaults(handler=cmd_measure_method)
+
+    measure_fit = commands.add_parser(
+        "measure-orbit-fit",
+        help="measure the orbit fit on simulated networks of stations",
+        description="Fit SIMULATED observations of one, or three, simulated stations over "
+        "one pass, one night or three nights, from start sets with a GP set's error, and "
+        "compare the fit with the true orbit, also with one station's clock 0.1 s fast "
+        "(D-71). Deterministic, with nothing fetched. Writes "
+        "validation/orbit-fit/results.json and the tables of docs/orbit-determination.md.",
+    )
+    measure_fit.add_argument(
+        "--root", default="..", help="the repository's root directory (default: ..)"
+    )
+    measure_fit.add_argument(
+        "--check", action="store_true", help="write nothing; fail if a file is out of date"
+    )
+    measure_fit.add_argument("-v", "--verbose", action="store_true", help="name each scenario")
+    measure_fit.set_defaults(handler=cmd_measure_orbit_fit)
 
     measure_ref = commands.add_parser(
         "measure-reference-orbits",

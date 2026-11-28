@@ -53,8 +53,12 @@ Step 6.4 brings orbit determination into the core, in three parts. The first is 
 and `orbit-watch fit-orbit`. From a set 4 km off, three simulated stations' night brings
 it within about 20 metres of the truth, and it is repeated byte for byte
 ([D-70](decisions.md#d-70-orbit-determination-in-the-core),
-[orbit-determination.md](orbit-determination.md)). The second and third parts measure
-it, on simulated networks and on SCORE's real nights.
+[orbit-determination.md](orbit-determination.md)). The second part measures it on
+simulated networks. One night of passes predicts the next day to some hundred metres,
+and three nights to some tens of metres. One station's clock 0.1 s fast moves the orbit
+some 750 m along the track without a trace in its residuals, and shows beside two other
+stations ([D-71](decisions.md#d-71-the-orbit-fit-on-simulated-networks)). The third part
+uses SCORE's real nights.
 
 **Phase 5 is done** and released as version 0.6.0: real orbits and real observations
 on the testnet, beside the simulated ones. On the public service, a replay of real
