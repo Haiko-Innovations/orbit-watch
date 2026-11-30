@@ -12,7 +12,7 @@
 # Python, as in CI) and uv 0.11.16 (as in CI). Dependabot proposes updates.
 
 # --------------------------------------------------------------------- the web application
-FROM node:26.12.1-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0 AS web
+FROM node:26.13.0-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json web/.npmrc ./
 # Exactly the lock file; no package runs an install script (decision P3-02).
