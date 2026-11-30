@@ -1,0 +1,514 @@
+{
+  "format": "orbit-watch/orbit-fit-real-nights",
+  "format_version": "1.0",
+  "simulated": false,
+  "method": {
+    "name": "orbit-watch-orbit-fit",
+    "version": "1.1.0"
+  },
+  "settings": {
+    "instrument": "WATEC 902H2",
+    "thin_s": 0.5
+  },
+  "notice": "Real observations from SCORE (CC BY 4.0). Element sets are named by epoch and SHA-256 only, and no fitted elements are kept (P6-07, D-06).",
+  "nights": [
+    {
+      "norad_id": 58296,
+      "name": "PELICAN 3001",
+      "night": "2024-05-20",
+      "track": "ebc132f003bcee1497d8bf8ed4e31cacf339a0c8e020dbfa2323d50eba82fa6c",
+      "observations": 97,
+      "days_after_last_fitted_night": 12.0,
+      "gp_then": {
+        "epoch": "2024-05-08T13:35:16.605888Z",
+        "sha256": "174396536e1c33b93b9c5197da6f9533bd9fe5f0604e85af3c4270585db7c535",
+        "age_days": 12.33
+      },
+      "gp_newest": {
+        "epoch": "2024-05-19T18:22:35.215967Z",
+        "sha256": "2adc6cff13a52db09e857b56328706b6b5b0f8ad3a85f2441e04effa23e7ccfd",
+        "age_days": 1.13
+      },
+      "fits": {
+        "last_night": {
+          "fit_id": "1cb8b719653c8e2c0daa182eef5606650ae93e5683b8a44211c6bd35bfbbd3b8",
+          "nights": [
+            "2024-05-08"
+          ],
+          "tracks": [
+            "d74f5c39e02e16ef6e1aa7d93e95d5f11a7baf8425e7be73a661e05d4268686a"
+          ],
+          "observations": 10,
+          "used": 10,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.482
+        },
+        "all_nights": {
+          "fit_id": "1cb8b719653c8e2c0daa182eef5606650ae93e5683b8a44211c6bd35bfbbd3b8",
+          "nights": [
+            "2024-05-08"
+          ],
+          "tracks": [
+            "d74f5c39e02e16ef6e1aa7d93e95d5f11a7baf8425e7be73a661e05d4268686a"
+          ],
+          "observations": 10,
+          "used": 10,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.482
+        }
+      },
+      "prediction": {
+        "gp_then": {
+          "median_along_track_s": 59.232,
+          "median_cross_track_arcsec": 4682.4
+        },
+        "fit_last_night": {
+          "median_along_track_s": 60.008,
+          "median_cross_track_arcsec": 4713.7
+        },
+        "fit_all_nights": {
+          "median_along_track_s": 60.008,
+          "median_cross_track_arcsec": 4713.7
+        },
+        "gp_newest": {
+          "median_along_track_s": 0.014,
+          "median_cross_track_arcsec": 95.5
+        }
+      }
+    },
+    {
+      "norad_id": 58296,
+      "name": "PELICAN 3001",
+      "night": "2024-06-05",
+      "track": "3ddb2c32b6bec3c5867b9c81fbc8feda579bb6a681004130b584a20311f764cc",
+      "observations": 126,
+      "days_after_last_fitted_night": 16.0,
+      "gp_then": {
+        "epoch": "2024-05-19T18:22:35.215967Z",
+        "sha256": "2adc6cff13a52db09e857b56328706b6b5b0f8ad3a85f2441e04effa23e7ccfd",
+        "age_days": 17.14
+      },
+      "gp_newest": {
+        "epoch": "2024-06-05T04:00:33.823295Z",
+        "sha256": "2ebf3c8f558f98f0251290d8fcfeb1f51a9687ff591a6120d3a5f3a19121b97c",
+        "age_days": 0.73
+      },
+      "fits": {
+        "last_night": {
+          "fit_id": "0faa458c75b28ef4947d5243db08d1cb2e056f25a5bb15df713b2b089381e47a",
+          "nights": [
+            "2024-05-20"
+          ],
+          "tracks": [
+            "ebc132f003bcee1497d8bf8ed4e31cacf339a0c8e020dbfa2323d50eba82fa6c"
+          ],
+          "observations": 8,
+          "used": 8,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.176
+        },
+        "all_nights": {
+          "fit_id": "5ac75c55fa9bebf1847ec078d36b97d8ce7e4c5e141e4b93b710800b4a42534d",
+          "nights": [
+            "2024-05-08",
+            "2024-05-20"
+          ],
+          "tracks": [
+            "d74f5c39e02e16ef6e1aa7d93e95d5f11a7baf8425e7be73a661e05d4268686a",
+            "ebc132f003bcee1497d8bf8ed4e31cacf339a0c8e020dbfa2323d50eba82fa6c"
+          ],
+          "observations": 18,
+          "used": 18,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad",
+            "bstar"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.301
+        }
+      },
+      "prediction": {
+        "gp_then": {
+          "median_along_track_s": 43.783,
+          "median_cross_track_arcsec": 4917.8
+        },
+        "fit_last_night": {
+          "median_along_track_s": 43.915,
+          "median_cross_track_arcsec": 5023.6
+        },
+        "fit_all_nights": {
+          "median_along_track_s": 60.33,
+          "median_cross_track_arcsec": 6555.2
+        },
+        "gp_newest": {
+          "median_along_track_s": 0.138,
+          "median_cross_track_arcsec": 116.4
+        }
+      }
+    },
+    {
+      "norad_id": 59588,
+      "name": "ACS 3",
+      "night": "2024-09-09",
+      "track": "77bb0a5f33cf756f95ed34d4c08e89115eac2ba439d6fee8dbc7be8caca4c8db",
+      "observations": 2870,
+      "days_after_last_fitted_night": 8.0,
+      "gp_then": {
+        "epoch": "2024-09-01T18:26:43.156320Z",
+        "sha256": "8cc343fb8af3ce1cf3dbcaa823b7731fab9cb0e2e554c1a09afb16d7e5389e0b",
+        "age_days": 8.05
+      },
+      "gp_newest": {
+        "epoch": "2024-09-08T17:11:08.866175Z",
+        "sha256": "2e763bceb9e4037c9685f89870ede4d70019ea1b1ea17582753467cde8e1019b",
+        "age_days": 1.11
+      },
+      "fits": {
+        "last_night": {
+          "fit_id": "65f88ddefd6cc7d1e7a9074e77cee89a508f7994921ee683b06af4111d233cb1",
+          "nights": [
+            "2024-09-01"
+          ],
+          "tracks": [
+            "f5eb4e0f08c8e0fd6e852f768eb423d10e0b2bbd94732b43fb8985d18f51c1b1"
+          ],
+          "observations": 154,
+          "used": 154,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.294
+        },
+        "all_nights": {
+          "fit_id": "65f88ddefd6cc7d1e7a9074e77cee89a508f7994921ee683b06af4111d233cb1",
+          "nights": [
+            "2024-09-01"
+          ],
+          "tracks": [
+            "f5eb4e0f08c8e0fd6e852f768eb423d10e0b2bbd94732b43fb8985d18f51c1b1"
+          ],
+          "observations": 154,
+          "used": 154,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.294
+        }
+      },
+      "prediction": {
+        "gp_then": {
+          "median_along_track_s": 0.324,
+          "median_cross_track_arcsec": 392.6
+        },
+        "fit_last_night": {
+          "median_along_track_s": 0.329,
+          "median_cross_track_arcsec": 368.8
+        },
+        "fit_all_nights": {
+          "median_along_track_s": 0.329,
+          "median_cross_track_arcsec": 368.8
+        },
+        "gp_newest": {
+          "median_along_track_s": 0.099,
+          "median_cross_track_arcsec": 78.5
+        }
+      }
+    },
+    {
+      "norad_id": 59588,
+      "name": "ACS 3",
+      "night": "2024-09-13",
+      "track": "35be868afb94124aecaf28b80eb3d58cdf2269cb2038f57597bc31ce5450920c",
+      "observations": 2675,
+      "days_after_last_fitted_night": 4.0,
+      "gp_then": {
+        "epoch": "2024-09-08T17:11:08.866175Z",
+        "sha256": "2e763bceb9e4037c9685f89870ede4d70019ea1b1ea17582753467cde8e1019b",
+        "age_days": 5.13
+      },
+      "gp_newest": {
+        "epoch": "2024-09-13T20:00:31.590143Z",
+        "sha256": "a1b36563d0b7f6c34fd11491601f6038329aface42de117826f5f06b8c3fd1c0",
+        "age_days": 0.01
+      },
+      "fits": {
+        "last_night": {
+          "fit_id": "35816fb2132f29f344901fefb56a72e00b3ca9fac3e439bb9255e573d6d67d13",
+          "nights": [
+            "2024-09-09"
+          ],
+          "tracks": [
+            "77bb0a5f33cf756f95ed34d4c08e89115eac2ba439d6fee8dbc7be8caca4c8db"
+          ],
+          "observations": 227,
+          "used": 227,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.276
+        },
+        "all_nights": {
+          "fit_id": "6204bd7c04daf184d07937aef47be52b063858599fcbf6ca01cb9de7c541fb87",
+          "nights": [
+            "2024-09-01",
+            "2024-09-09"
+          ],
+          "tracks": [
+            "f5eb4e0f08c8e0fd6e852f768eb423d10e0b2bbd94732b43fb8985d18f51c1b1",
+            "77bb0a5f33cf756f95ed34d4c08e89115eac2ba439d6fee8dbc7be8caca4c8db"
+          ],
+          "observations": 381,
+          "used": 343,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad",
+            "bstar"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 1.667
+        }
+      },
+      "prediction": {
+        "gp_then": {
+          "median_along_track_s": 4.762,
+          "median_cross_track_arcsec": 287.5
+        },
+        "fit_last_night": {
+          "median_along_track_s": 4.413,
+          "median_cross_track_arcsec": 275.2
+        },
+        "fit_all_nights": {
+          "median_along_track_s": 18.649,
+          "median_cross_track_arcsec": 776.8
+        },
+        "gp_newest": {
+          "median_along_track_s": 0.038,
+          "median_cross_track_arcsec": 44.0
+        }
+      }
+    },
+    {
+      "norad_id": 59588,
+      "name": "ACS 3",
+      "night": "2024-09-21",
+      "track": "9652a6e2bda8d70d9e8e0461677166572fa1629f4dd8efbce44a623196d469a2",
+      "observations": 3577,
+      "days_after_last_fitted_night": 8.0,
+      "gp_then": {
+        "epoch": "2024-09-13T20:00:31.590143Z",
+        "sha256": "a1b36563d0b7f6c34fd11491601f6038329aface42de117826f5f06b8c3fd1c0",
+        "age_days": 7.98
+      },
+      "gp_newest": {
+        "epoch": "2024-09-21T13:56:35.890079Z",
+        "sha256": "b6c004fc71c3cff217dd0115c35a065d85d5ca9a4ca7c7e6676e97192ba42575",
+        "age_days": 0.23
+      },
+      "fits": {
+        "last_night": {
+          "fit_id": "53b64320cd627acacb20c1afb625b91825c854fb1c1e3d1048c412752fe4267d",
+          "nights": [
+            "2024-09-13"
+          ],
+          "tracks": [
+            "35be868afb94124aecaf28b80eb3d58cdf2269cb2038f57597bc31ce5450920c"
+          ],
+          "observations": 225,
+          "used": 225,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.228
+        },
+        "all_nights": {
+          "fit_id": "a899acaa43675c5352b465a82e313b6684f713cca9c56563aec63dfc6b037841",
+          "nights": [
+            "2024-09-01",
+            "2024-09-09",
+            "2024-09-13"
+          ],
+          "tracks": [
+            "f5eb4e0f08c8e0fd6e852f768eb423d10e0b2bbd94732b43fb8985d18f51c1b1",
+            "77bb0a5f33cf756f95ed34d4c08e89115eac2ba439d6fee8dbc7be8caca4c8db",
+            "35be868afb94124aecaf28b80eb3d58cdf2269cb2038f57597bc31ce5450920c"
+          ],
+          "observations": 606,
+          "used": 546,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad",
+            "bstar"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 1.687
+        }
+      },
+      "prediction": {
+        "gp_then": {
+          "median_along_track_s": 75.924,
+          "median_cross_track_arcsec": 3006.5
+        },
+        "fit_last_night": {
+          "median_along_track_s": 75.823,
+          "median_cross_track_arcsec": 2978.1
+        },
+        "fit_all_nights": {
+          "median_along_track_s": 33.019,
+          "median_cross_track_arcsec": 1728.1
+        },
+        "gp_newest": {
+          "median_along_track_s": 0.073,
+          "median_cross_track_arcsec": 27.0
+        }
+      }
+    },
+    {
+      "norad_id": 59588,
+      "name": "ACS 3",
+      "night": "2024-10-05",
+      "track": "7fc0cc4b7cf367ba8335ca8af11bc7410545b50d539cf8c8465b4f649f1a5eda",
+      "observations": 4118,
+      "days_after_last_fitted_night": 14.0,
+      "gp_then": {
+        "epoch": "2024-09-21T13:56:35.890079Z",
+        "sha256": "b6c004fc71c3cff217dd0115c35a065d85d5ca9a4ca7c7e6676e97192ba42575",
+        "age_days": 14.26
+      },
+      "gp_newest": {
+        "epoch": "2024-10-05T18:05:59.774783Z",
+        "sha256": "f689dbfc2d6bd363cded4163b0bfc60159571cbbd3a8767d39ddd28b7ea659a2",
+        "age_days": 0.08
+      },
+      "fits": {
+        "last_night": {
+          "fit_id": "33bfdb844e4dace42b228b7b276795c8d1a56ca0785119b1700d77da38bb5244",
+          "nights": [
+            "2024-09-21"
+          ],
+          "tracks": [
+            "9652a6e2bda8d70d9e8e0461677166572fa1629f4dd8efbce44a623196d469a2"
+          ],
+          "observations": 299,
+          "used": 299,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 0.18
+        },
+        "all_nights": {
+          "fit_id": "9ffcc8332b4ff33c556aaf1308cbc883f807b5bc791e46a8d278466d07160401",
+          "nights": [
+            "2024-09-01",
+            "2024-09-09",
+            "2024-09-13",
+            "2024-09-21"
+          ],
+          "tracks": [
+            "f5eb4e0f08c8e0fd6e852f768eb423d10e0b2bbd94732b43fb8985d18f51c1b1",
+            "77bb0a5f33cf756f95ed34d4c08e89115eac2ba439d6fee8dbc7be8caca4c8db",
+            "35be868afb94124aecaf28b80eb3d58cdf2269cb2038f57597bc31ce5450920c",
+            "9652a6e2bda8d70d9e8e0461677166572fa1629f4dd8efbce44a623196d469a2"
+          ],
+          "observations": 905,
+          "used": 815,
+          "fitted": [
+            "mean_motion_rev_per_day",
+            "af",
+            "ag",
+            "chi",
+            "psi",
+            "mean_longitude_rad",
+            "bstar"
+          ],
+          "converged": true,
+          "rms_normalised_residual": 40.003
+        }
+      },
+      "prediction": {
+        "gp_then": {
+          "median_along_track_s": 183.082,
+          "median_cross_track_arcsec": 241.3
+        },
+        "fit_last_night": {
+          "median_along_track_s": 183.761,
+          "median_cross_track_arcsec": 244.1
+        },
+        "fit_all_nights": {
+          "median_along_track_s": 217.766,
+          "median_cross_track_arcsec": 12647.5
+        },
+        "gp_newest": {
+          "median_along_track_s": 0.045,
+          "median_cross_track_arcsec": 7.4
+        }
+      }
+    }
+  ]
+}

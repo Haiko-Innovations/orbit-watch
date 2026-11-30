@@ -5,7 +5,7 @@ here one trial of each scenario, and what the committed results say. SIMULATED."
 import json
 
 from orbit_watch import fit_accuracy as fa
-from orbit_watch import orbit_fit, validation
+from orbit_watch import fit_nights, orbit_fit, validation
 from orbit_watch.sim.simulator import DeterministicRandom
 
 
@@ -20,9 +20,10 @@ def by_id(results):
 def test_one_trial_of_each_scenario_fills_the_documents_tables(repo_root):
     results = fa.measure(trials=1)
     assert [s["id"] for s in results["scenarios"]] == [s.id for s in fa.SCENARIOS]
-    assert results["simulated"] is True and results["method"]["version"] == "1.0.0"
+    assert results["simulated"] is True and results["method"]["version"] == "1.1.0"
     text = (repo_root / "docs/orbit-determination.md").read_text()
-    updated = validation.update_document(text, fa.tables(results))
+    nights = json.loads((repo_root / "validation/orbit-fit/real-nights.json").read_text())
+    updated = validation.update_document(text, fa.tables(results) | fit_nights.tables(nights))
     assert "| one station, one pass |" in updated
 
 
@@ -48,14 +49,10 @@ def test_one_night_brings_the_fit_within_tens_of_metres(repo_root):
     for name in ("one-night", "three-stations-one-night", "three-stations-three-nights"):
         last = s[name]["summary"]["fit_off_km"]["last"]
         assert all(last[d]["median"] < 0.05 for d in fa.DIRECTIONS), name
-    # One pass does not predict the next day better than the start set; nights do.
-    one_pass = s["one-pass"]["summary"]
-    assert (
-        one_pass["fit_off_km"]["a_day_later"]["in_track"]["median"]
-        > 0.5 * one_pass["start_off_km"]["a_day_later"]["in_track"]["median"]
-    )
+    # One pass predicts the next day to kilometres, one night to hundreds of metres.
+    one_pass = s["one-pass"]["summary"]["fit_off_km"]["a_day_later"]["in_track"]["median"]
     night = s["one-night"]["summary"]["fit_off_km"]["a_day_later"]["in_track"]["median"]
-    assert night < 0.5
+    assert one_pass > 1.0 and night < 0.5
 
 
 def test_one_stations_clock_error_is_invisible_alone_and_shows_beside_others(repo_root):

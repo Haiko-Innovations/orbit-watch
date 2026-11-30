@@ -22,6 +22,10 @@ Formats and methods have their own versions; see [docs/releasing.md](docs/releas
   or three nights, and one station's clock 0.1 s fast, 20 trials each, against the true
   orbit. It writes `validation/orbit-fit/results.json` and the tables of
   `docs/orbit-determination.md`, and CI runs it with `--check`.
+- The orbit fit on real nights (step 6.4, D-72): `orbit-watch measure-orbit-fit --real`
+  fits SCORE's video camera's nights of PELICAN 3001 and ACS 3 and predicts each next
+  night, beside the GP set at the fit and the newest one before the night. It writes
+  `validation/orbit-fit/real-nights.json` and keeps no fitted elements.
 
 - Phase 6 plan: more precise reference orbits and identification on the testnet,
   in eight steps (6.1 to 6.8, #138 to #145) with completion criteria in
@@ -86,6 +90,9 @@ Formats and methods have their own versions; see [docs/releasing.md](docs/releas
 
 ### Changed
 
+- The orbit fit's method 1.1.0 (D-72): the start set also counts at the oldest age its
+  term covers, before and after its epoch, which holds the mean motion. A single track
+  no longer moves it freely. The example and the simulated measurement are made again.
 - New requests name method 3.0.0 in their terms; those made before keep 2.1.0 and their
   reports. A replay waits for, and a simulated station observes a real object with, a
   set the request's method uses: under 3.0.0 within three days of the window for a GP
