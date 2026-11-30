@@ -117,15 +117,22 @@ def test_b_star_is_fitted_over_two_days_and_kept_over_less():
     assert all(row[k] == 1.0 for k, row in enumerate(covariance["correlations"]))
 
 
-def test_the_start_set_is_a_measurement_at_its_epoch_and_each_track():
+def test_the_start_set_is_a_measurement_over_its_ages_and_at_each_track():
     sets = observed()
     document = orbit_fit.fit(start(), sets, simulated_catalog=True)
     terms = document["result"]["start_set_terms"]
     times = [o.time for s in sets for o in s.observations]
     middles = orbit_fit.track_middles(times, orbit_fit.PARAMETERS["track_gap_s"])
-    assert terms[0]["time"] == "2026-11-01T00:00:00.000Z"  # the epoch
-    assert len(terms) == 1 + len(middles)
-    assert {t["kind"] for t in terms} == {"gp"} and terms[0]["in_track_km"] == 4.0
+    # The epoch, three days before and after it (a GP set's oldest age in low orbits,
+    # which holds the mean motion as the start set knows it, D-72), and each track.
+    assert [t["time"] for t in terms[:3]] == [
+        "2026-11-01T00:00:00.000Z",
+        "2026-10-29T00:00:00.000Z",
+        "2026-11-04T00:00:00.000Z",
+    ]
+    assert len(terms) == 3 + len(middles)
+    assert {t["kind"] for t in terms} == {"gp"}
+    assert [t["in_track_km"] for t in terms[:3]] == [4.0, 16.0, 16.0]
 
 
 def test_one_station_alone_still_fits():
@@ -240,7 +247,7 @@ def test_fit_orbit_on_the_command_line(tmp_path, examples_dir, capsys):
     assert "converged" in printed and "SIMULATED" in printed
     document = json.loads(out.read_text())
     assert document["format"] == orbit_fit.FORMAT
-    assert document["method"]["version"] == orbit_fit.METHOD_VERSION == "1.0.0"
+    assert document["method"]["version"] == orbit_fit.METHOD_VERSION == "1.1.0"
     # The fitted set reads as any catalogue's.
     catalogue = {
         "format": "orbit-watch/gp-catalog",

@@ -3966,3 +3966,60 @@ Accepted · 2026-11-28 (with the pull request that implements step 6.4's second 
   and must give the committed files. It also shows that the fit gives the same results
   on another processor (D-70). The orbit fit's example is also made again from a plain
   pip install and on Python 3.15, beside the other demos.
+
+
+### D-72 The orbit fit on real nights
+
+Accepted · 2026-11-30 (with the pull request that implements step 6.4's last part).
+`orbit-watch measure-orbit-fit --real` fits SCORE's video camera's nights of PELICAN
+3001 (three) and ACS 3 (five), and predicts each next night
+([orbit-determination.md](orbit-determination.md#measured-on-real-nights),
+`validation/orbit-fit/real-nights.json`). With it, step 6.4 is done.
+
+- **Method 1.1.0: the start set over its ages.** Method 1.0.0 held the fit to its start
+  set at its epoch and at each track's middle, which are close in time. So a single
+  track of a few minutes could move the mean motion freely. On the first real night
+  tried (ACS 3, 9 September), a fit of the night before predicted 5.4 s off along the
+  track where its start set was 0.32 s off. Method 1.1.0 also holds it at the oldest age
+  the start set's term covers, before and after the epoch: three days for a GP set in
+  low orbits, where step 6.1 measured 16 km along the track. That holds the mean motion
+  as well as the start set knows it, and the same fit predicted 0.33 s off.
+  - On the simulated networks, one pass now halves the start set's error the next day
+    (1.7 km, against 3.6 km with 1.0.0).
+  - Three nights predict the next day to 28 to 53 m, against 30 to 70 m.
+  - One station's single night predicts to 326 m, against 252 m, with a smaller 90th
+    percentile.
+  - Putting the start set at every day of its ages instead weighed it too much: one
+    night predicted 472 m.
+
+  Method 1.0.0 was never released, and the example and the simulated measurement are
+  made again with 1.1.0. This is still choice (c) of D-70: only the times change.
+- **How the nights are measured.** Each night after the first is predicted:
+  - by a fit of the night before, and by a fit of all the nights before, both starting
+    from the GP set newest at the end of the last fitted night;
+  - by that GP set itself, and by the newest GP set before the night.
+
+  The GP sets are chosen among those the real-data manifests name, and their
+  publication hours after the epoch is not counted. The score is the night's median
+  residual along the motion, in seconds, and across it. The camera's frames, some
+  eight a second, share their errors, so a fit takes one per half second. The
+  measurement uses the element sets the real-data measurement already caches: nothing
+  new is fetched.
+- **Found:**
+  - A fit of one night predicts as its start set does: 4 to 16 days later, one camera's
+    seconds or minutes of track add little to a GP set fitted to days of radar tracking.
+  - A fit of weeks of nights is mostly worse. Once, for ACS 3 on 21 September, it was
+    better, at 33 s against the GP set's 76 s. SGP4's mean elements do not follow a
+    solar sail for weeks, and the fit's normalised residual shows it, rising to 40.
+  - The newest GP set before the night is by far the best, at 0.01 to 0.14 s.
+- **For step 6.5.** These are one station's tracks, nights apart: the weakest case of
+  the simulated networks. A fitted orbit can be a reference only when all of these hold:
+  - it is near its observations;
+  - it comes from more than one station;
+  - its normalised residual is near 1;
+  - it is more precise than the newest GP set or the operator's orbit (P6-07).
+- **Kept.** No fitted elements are kept, because they start from GP sets (P6-07). The
+  results name element sets by epoch and SHA-256 and fits by the SHA-256 of their
+  inputs (D-06). The measurement takes some minutes and needs the cache, so CI checks
+  the simulated part, and a test measures PELICAN 3001's nights again where the cache
+  is present.

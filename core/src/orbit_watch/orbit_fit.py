@@ -11,13 +11,15 @@ and keeps that set's epoch. Every candidate orbit is built as the catalogue buil
   anomaly nearly undefined apart; their sum is well defined (D-70, choice a).
 - **B\\*** is fitted only when the observations span at least two days; over a shorter
   arc the start set's value is kept (choice b).
-- **The start set as a measurement** (choice c). At its epoch and at the middle of each
-  track, the fit's position is held to the start set's, radially, along the track and
-  across it, with the error step 6.1 measured for sets like it at that age (method
-  3.0.0's orbit term, its 90th percentile taken as 1.645 standard deviations). So a
-  short arc from one station does not leave the orbit free where the angles do not
-  measure it. Those times are treated as independent: this weighs the start set a little
-  more than its errors' correlation over time would.
+- **The start set as a measurement** (choice c). At its epoch, at the oldest age its
+  term covers before and after the epoch, and at the middle of each track, the fit's
+  position is held to the start set's, radially, along the track and across it. The
+  weights are the error step 6.1 measured for sets like it at that age (method 3.0.0's
+  orbit term, its 90th percentile taken as 1.645 standard deviations). So a short arc
+  from one station does not leave the orbit free where the angles do not measure it:
+  the positions at the term's oldest age hold the mean motion as well as the start set
+  knows it (method 1.1.0, D-72). Those times are treated as independent: this weighs
+  the start set a little more than its errors' correlation over time would.
 - **Outliers** (choice d). After the fit, the observation furthest off, if it is more
   than three standard deviations off, is dropped and the fit made again; one at a time,
   and at most a tenth of the observations. Dropping all of them at once would also drop
@@ -34,7 +36,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 import numpy as np
@@ -51,7 +53,7 @@ from orbit_watch.verify import orbit_terms
 FORMAT = "orbit-watch/orbit-fit"
 FORMAT_VERSION = "1.0"
 METHOD_NAME = "orbit-watch-orbit-fit"
-METHOD_VERSION = "1.0.0"
+METHOD_VERSION = "1.1.0"
 
 NAMES = ("mean_motion_rev_per_day", "af", "ag", "chi", "psi", "mean_longitude_rad", "bstar")
 # Central differences: a step for each element of some hundred metres to a few kilometres
@@ -244,9 +246,12 @@ def _positions(satellite, times: list[datetime]) -> tuple[np.ndarray, np.ndarray
 
 
 def _prior(start: ElementSet, middles: list[datetime]) -> _Prior | None:
+    """The start set as a measurement at its epoch, at the oldest age its term covers on
+    either side of it, and at the middle of each track (D-72)."""
+    oldest = timedelta(days=orbit_terms.oldest_age(start.record))
     times: list[datetime] = []
     terms: list[orbit_terms.OrbitTerm] = []
-    for t in [start.epoch, *middles]:
+    for t in [start.epoch, start.epoch - oldest, start.epoch + oldest, *middles]:
         if any(abs((t - u).total_seconds()) < PARAMETERS["track_gap_s"] for u in times):
             continue
         age = abs((t - start.epoch).total_seconds()) / 86400

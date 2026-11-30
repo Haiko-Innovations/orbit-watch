@@ -646,14 +646,33 @@ def cmd_measure_method(args: argparse.Namespace) -> int:
 
 
 def cmd_measure_orbit_fit(args: argparse.Namespace) -> int:
-    from orbit_watch import fit_accuracy, validation
+    import json as json_module
+
+    from orbit_watch import fit_accuracy, fit_nights, orbit_cache, validation
 
     root = Path(args.root)
-    results = fit_accuracy.measure(log=print if args.verbose else lambda m: None)
+    log = print if args.verbose else lambda m: None
+    results = fit_accuracy.measure(log=log)
     outputs = {root / "validation/orbit-fit/results.json": fit_accuracy.dumps_results(results)}
+    nights_path = root / "validation/orbit-fit/real-nights.json"
+    if args.real:
+        cache_dir = Path(args.cache) if args.cache else orbit_cache.default_cache_dir()
+        absent = validation.missing_sets(root, cache_dir)
+        if absent:
+            _err(
+                f"{len(absent)} element set(s) are not in the cache {cache_dir}. Fetch them "
+                "first: orbit-watch fetch-orbits for examples/real/reference-orbits.json and "
+                "validation/real/reference-orbits.json"
+            )
+            return EXIT_USAGE
+        nights = fit_nights.measure(validation.load_inputs(root, cache_dir), log=log)
+        outputs[nights_path] = fit_nights.dumps_results(nights)
+    else:  # the real nights' tables from their committed results
+        nights = json_module.loads(nights_path.read_text(encoding="utf-8"))
     document = root / "docs/orbit-determination.md"
     outputs[document] = validation.update_document(
-        document.read_text(encoding="utf-8"), fit_accuracy.tables(results)
+        document.read_text(encoding="utf-8"),
+        fit_accuracy.tables(results) | fit_nights.tables(nights),
     )
     stale = [path for path, text in outputs.items() if _read_or_none(path) != text]
     if args.check:
@@ -1564,7 +1583,16 @@ def build_parser() -> argparse.ArgumentParser:
         "one pass, one night or three nights, from start sets with a GP set's error, and "
         "compare the fit with the true orbit, also with one station's clock 0.1 s fast "
         "(D-71). Deterministic, with nothing fetched. Writes "
-        "validation/orbit-fit/results.json and the tables of docs/orbit-determination.md.",
+        "validation/orbit-fit/results.json and the tables of docs/orbit-determination.md. "
+        "With --real, also fits the nights of SCORE's video camera and predicts the next "
+        "night (D-72), from the element sets in the cache, and writes "
+        "validation/orbit-fit/real-nights.json; it takes some minutes.",
+    )
+    measure_fit.add_argument(
+        "--real", action="store_true", help="also measure SCORE's real nights (needs the cache)"
+    )
+    measure_fit.add_argument(
+        "--cache", help="cache directory (default: $ORBIT_WATCH_CACHE or ~/.cache/orbit-watch)"
     )
     measure_fit.add_argument(
         "--root", default="..", help="the repository's root directory (default: ..)"
