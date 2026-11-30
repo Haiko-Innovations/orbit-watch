@@ -149,10 +149,85 @@ track and ends within about 20 metres of the truth.
   its `notice`, and the measurements publish only residuals, differences and SHA-256s
   (P6-07).
 
-## Measurements
+## Measured on simulated networks
 
-Step 6.4 measures the fit in two more parts. The first uses simulated networks of
-stations, where the true orbit is known. The second uses SCORE's real nights from the
-video camera, of ACS 3 and PELICAN 3001: a fit of the earlier nights predicts the next
-night, and is compared with the GP set available then. Their results will be on this
-page.
+`orbit-watch measure-orbit-fit` fits SIMULATED observations of the object of the fit's
+example and compares each fit with the true orbit
+([D-71](decisions.md#d-71-the-orbit-fit-on-simulated-networks);
+[validation/orbit-fit/results.json](../validation/orbit-fit/results.json)). Nothing is
+fetched, and the measurement is deterministic: CI runs it with `--check`.
+
+**How.** Each scenario has 20 trials:
+
+- The stations are the example's simulated stations near Espoo, Graz and Madrid. The
+  CMOS camera profile measures to 5″ and 5 ms, and declares 10″ and 10 ms.
+- Each trial starts from the true set moved by an error drawn like a GP set's in a low
+  orbit up to a day old. That is method 3.0.0's orbit term, 0.5, 4 and 0.5 km at the
+  90th percentile, taken as 1.645 standard deviations. On top of it there is a drift
+  along the track like that from one day's age to two, 5 km a day at the 90th
+  percentile.
+- The fit and the start set are compared with the truth radially, along the track and
+  across it, at the last observation and a day later.
+
+Each cell is the median, with the 90th percentile in brackets:
+
+<!-- measured:fit_accuracy -->
+| Scenario | Observations | Start set along the track | Fit: radially | along the track | across it | A day later, along the track | Start set then |
+|---|---|---|---|---|---|---|---|
+| one station, one pass | 7.5 | 2.8 km (5.7 km) | 34 m (88 m) | 13 m (27 m) | 46 m (98 m) | 3.6 km (6.2 km) | 3.2 km (9.1 km) |
+| one station, one night | 15 | 3.1 km (6.7 km) | 7 m (18 m) | 10 m (21 m) | 7 m (25 m) | 252 m (640 m) | 5.0 km (9.4 km) |
+| three stations, one night | 27.5 | 1.5 km (5.2 km) | 17 m (44 m) | 15 m (28 m) | 15 m (38 m) | 112 m (348 m) | 3.5 km (8.4 km) |
+| one station, three nights | 40 | 4.4 km (16.1 km) | 5 m (19 m) | 8 m (21 m) | 2 m (4 m) | 70 m (123 m) | 5.6 km (22.6 km) |
+| three stations, three nights | 91 | 7.0 km (16.4 km) | 4 m (5 m) | 7 m (17 m) | 4 m (11 m) | 30 m (78 m) | 9.7 km (22.4 km) |
+<!-- /measured:fit_accuracy -->
+
+- **From a start set kilometres off, one night brings the fit within metres to tens of
+  metres** of the true orbit at the last observation. The start set's error along the
+  track is taken out.
+- **One pass predicts poorly.** A few minutes of one pass fit the pass, but the next
+  day's position is no better than the start set's. One night of passes predicts
+  the next day to some hundred metres, and three nights to some tens of metres.
+- **The stated standard deviation is conservative here.** The error is mostly well
+  under one standard deviation, and the normalised residuals are about 0.7, because the
+  simulated station declares twice the noise it has. With honest declarations both
+  would be about 1.
+
+<!-- measured:fit_sigma -->
+| Scenario | Stated standard deviation along the track | Error in standard deviations: radially | along the track | across it | Normalised residual | Converged |
+|---|---|---|---|---|---|---|
+| one station, one pass | 34 m | 0.41 (1.06) | 0.38 (0.78) | 0.39 (0.83) | 0.64 | 20 of 20 |
+| one station, one night | 30 m | 0.38 (0.91) | 0.33 (0.68) | 0.38 (1.27) | 0.65 | 20 of 20 |
+| three stations, one night | 35 m | 0.34 (0.83) | 0.41 (0.79) | 0.39 (0.89) | 0.64 | 20 of 20 |
+| one station, three nights | 28 m | 0.25 (0.94) | 0.30 (0.73) | 0.29 (0.57) | 0.69 | 20 of 20 |
+| three stations, three nights | 18 m | 0.50 (0.71) | 0.41 (0.90) | 0.29 (0.84) | 0.71 | 20 of 20 |
+| one station 0.1 s fast, one night | 30 m | 0.38 (0.72) | 24.97 (25.89) | 1.12 (1.60) | 0.66 | 20 of 20 |
+| three stations, one of them 0.1 s fast, one night | 36 m | 3.60 (4.29) | 2.14 (3.34) | 3.56 (4.15) | 3.05 | 20 of 20 |
+<!-- /measured:fit_sigma -->
+
+### One station's clock
+
+The last two scenarios give the station near Espoo a clock 0.1 seconds fast: its labels
+read 0.1 s late, so the object is where the orbit puts it 0.1 s later.
+
+<!-- measured:fit_clock -->
+| Scenario | Fit along the track | Normalised residual | Mean residual along the motion, the fast station | the others | Observations dropped |
+|---|---|---|---|---|---|
+| one station 0.1 s fast, one night | 762 m (777 m) | 0.66 | 0″ | – | 0 |
+| three stations, one of them 0.1 s fast, one night | 80 m (123 m) | 3.05 | -46.5″ | 86.8″, -1.1″ | 40 |
+<!-- /measured:fit_clock -->
+
+- **Alone, the error is invisible.** The fit moves the orbit along the track by what
+  the object covers in 0.1 s, some 750 metres. That is many standard deviations, but
+  its residuals are as small as without the error. Nothing in the fit shows it: this
+  is the limit P6-06 states.
+- **Beside two others, it shows.** The stations disagree, and the normalised residuals
+  rise to about 3. The fit drops some observations as outliers and moves the orbit by
+  less, and the stations' mean residuals along the motion differ by tens to a hundred
+  arcseconds. A fit that is to be a reference therefore needs more than one station,
+  and its normalised residual near 1 (step 6.5).
+
+## Measured on real nights
+
+Step 6.4's third part uses SCORE's real nights from the video camera, of ACS 3 and
+PELICAN 3001. A fit of the earlier nights predicts the next night, and the prediction is
+compared with the GP set available then. Its results will be on this page.

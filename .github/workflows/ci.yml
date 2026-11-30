@@ -116,6 +116,13 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: uv run --locked --python 3.15 pytest
 
+      # The orbit fit on simulated networks (step 6.4, D-71): nothing is fetched, so the
+      # whole measurement runs and must give the committed results and tables.
+      - name: Orbit fit measurement is up to date
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: uv run --locked --python 3.12 orbit-watch measure-orbit-fit --check
+
       # The README promises that a plain `pip install` works. Install exactly the
       # locked, hash-checked dependencies and build without fetching anything else.
       - name: Plain pip install
@@ -132,20 +139,24 @@ jobs:
           "$RUNNER_TEMP/pip-venv/bin/orbit-watch" --version
           "$RUNNER_TEMP/pip-venv/bin/orbit-watch" demo --out "$RUNNER_TEMP/demo-pip"
           "$RUNNER_TEMP/pip-venv/bin/orbit-watch" demo --phase 1 --out "$RUNNER_TEMP/demo1-pip"
+          "$RUNNER_TEMP/pip-venv/bin/orbit-watch" demo --orbit-fit --out "$RUNNER_TEMP/fit-pip"
 
-      # Same input, byte-identical output: both demos (phase 0 datasets and
-      # reports, phase 1 request chain) must match the committed examples on
-      # both Python versions and from a plain pip install.
+      # Same input, byte-identical output: the demos (phase 0 datasets and
+      # reports, phase 1 request chain, the orbit fit's example) must match the
+      # committed examples on both Python versions and from a plain pip install.
       - name: Determinism across Python versions
         env:
           UV_PROJECT_ENVIRONMENT: .venv-3.15
         run: |
           uv run --locked --python 3.15 orbit-watch demo --out "$RUNNER_TEMP/demo-3.15"
           uv run --locked --python 3.15 orbit-watch demo --phase 1 --out "$RUNNER_TEMP/demo1-3.15"
+          uv run --locked --python 3.15 orbit-watch demo --orbit-fit --out "$RUNNER_TEMP/fit-3.15"
           diff -r ../examples/simulated "$RUNNER_TEMP/demo-pip"
           diff -r ../examples/simulated "$RUNNER_TEMP/demo-3.15"
           diff -r ../examples/phase1 "$RUNNER_TEMP/demo1-pip"
           diff -r ../examples/phase1 "$RUNNER_TEMP/demo1-3.15"
+          diff -r ../examples/orbit-fit "$RUNNER_TEMP/fit-pip"
+          diff -r ../examples/orbit-fit "$RUNNER_TEMP/fit-3.15"
 
       # Contracts (phase 2). Foundry pinned to a release older than 14 days (decision P2-04).
       - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2

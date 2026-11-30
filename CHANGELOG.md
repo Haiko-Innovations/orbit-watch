@@ -17,6 +17,11 @@ Formats and methods have their own versions; see [docs/releasing.md](docs/releas
   deterministic and named by the SHA-256 of its inputs (method `orbit-watch-orbit-fit`
   1.0.0, document format 1.0). `orbit-watch demo --orbit-fit` makes the example in
   `examples/orbit-fit/`, compared byte for byte in CI.
+- The orbit fit measured on simulated networks (step 6.4, D-71): `orbit-watch
+  measure-orbit-fit` fits one or three stations' observations over one pass, one night
+  or three nights, and one station's clock 0.1 s fast, 20 trials each, against the true
+  orbit. It writes `validation/orbit-fit/results.json` and the tables of
+  `docs/orbit-determination.md`, and CI runs it with `--check`.
 
 - Phase 6 plan: more precise reference orbits and identification on the testnet,
   in eight steps (6.1 to 6.8, #138 to #145) with completion criteria in

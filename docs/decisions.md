@@ -3930,3 +3930,39 @@ Also:
 - **Real objects.** The document of a fit to a real object says that its elements are
   not for publication until #114 (P6-07). Part 3 publishes only residuals, differences
   and SHA-256s, and commits no element set (D-06).
+
+
+### D-71 The orbit fit on simulated networks
+
+Accepted · 2026-11-28 (with the pull request that implements step 6.4's second part).
+`orbit-watch measure-orbit-fit` measures the fit (D-70) where the true orbit is known
+([orbit-determination.md](orbit-determination.md#measured-on-simulated-networks),
+`validation/orbit-fit/results.json`).
+
+- **Scenarios.** The example's simulated stations, one or three, observe the example's
+  simulated object over one pass, one night or three nights. In two more scenarios the
+  station near Espoo has a clock 0.1 seconds fast: alone, and beside the other two.
+- **Trials.** 20 per scenario. Each one starts from the true set moved by an error
+  drawn like a GP set's in a low orbit up to a day old (method 3.0.0's orbit term as
+  1.645 standard deviations), with a drift along the track of 5 km a day at the 90th
+  percentile. The observations' noise is drawn anew each trial.
+- **Measured.** The fit's and the start set's distance from the truth, radially, along
+  the track and across it, at the last observation and a day later; the fit's error in
+  its own standard deviations; and, with a clock error, each station's mean residual
+  along the motion.
+- **Found:**
+  - one night brings the fit from kilometres to metres or tens of metres;
+  - one pass does not predict the next day better than the start set, one night does
+    to some hundred metres, and three nights to some tens of metres;
+  - the stated standard deviations are conservative, because the simulated station
+    declares twice its noise;
+  - one station's clock 0.1 s fast moves the fit some 750 m along the track, 25 of its
+    standard deviations, with residuals as small as without it. Beside two other
+    stations the normalised residual rises to about 3, and the fit is about 80 m off.
+
+  So step 6.5 takes a fitted orbit as a reference only with more than one station and a
+  normalised residual near 1.
+- **In CI.** Nothing is fetched, so the whole measurement runs in CI with `--check`
+  and must give the committed files. It also shows that the fit gives the same results
+  on another processor (D-70). The orbit fit's example is also made again from a plain
+  pip install and on Python 3.15, beside the other demos.
